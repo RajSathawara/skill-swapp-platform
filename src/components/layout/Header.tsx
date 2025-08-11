@@ -22,7 +22,7 @@ export function Header() {
 
   const navigation = user ? [
     { name: 'Dashboard', href: '/dashboard' },
-    { name: 'Browse Skills', href: '/browse' },
+    { name: 'Browse Skills', href: '/browse-skills' },
     { name: 'My Profile', href: '/profile' },
     { name: 'Post Skill', href: '/post-skill' },
   ] : [

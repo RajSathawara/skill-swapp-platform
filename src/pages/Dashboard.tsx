@@ -101,7 +101,7 @@ export function Dashboard() {
                 <span>Post Skill</span>
               </Button>
             </Link>
-            <Link to="/browse">
+            <Link to="/browse-skills">
               <Button variant="outline">Browse All</Button>
             </Link>
           </div>
@@ -251,7 +251,7 @@ export function Dashboard() {
                     <span className="text-xs text-gray-500">{skill.level}</span>
                   </div>
                   <Button size="sm" className="w-full mt-4">
-                    Connect
+                    View Details
                   </Button>
                 </Card>
               </motion.div>

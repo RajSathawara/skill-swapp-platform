@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Camera, MapPin, Calendar, Star, Edit3, Plus, Trash2 } from 'lucide-react';
+import { Camera, MapPin, Calendar, Star, Edit3, Plus, Trash2, X } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 import { dbHelpers } from '../lib/supabase';
@@ -357,6 +357,12 @@ function SkillEditor({
     }
   };
 
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      handleAdd();
+    }
+  };
   return (
     <div>
       <label className="block text-sm font-medium text-gray-700 mb-2">{title}</label>
@@ -368,6 +374,7 @@ function SkillEditor({
           >
             {skill}
             <button
+              type="button"
               onClick={() => onRemove(index)}
               className="ml-2 text-gray-500 hover:text-red-600"
             >
@@ -381,7 +388,7 @@ function SkillEditor({
           value={newSkill}
           onChange={(e) => setNewSkill(e.target.value)}
           placeholder="Add a skill..."
-          onKeyPress={(e) => e.key === 'Enter' && handleAdd()}
+          onKeyPress={handleKeyPress}
         />
         <Button type="button" onClick={handleAdd} size="sm">
           <Plus className="w-4 h-4" />

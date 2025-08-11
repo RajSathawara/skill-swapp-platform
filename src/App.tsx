@@ -9,6 +9,8 @@ import { LandingPage } from './pages/LandingPage';
 import { AuthPage } from './pages/AuthPage';
 import { Dashboard } from './pages/Dashboard';
 import { ProfilePage } from './pages/ProfilePage';
+import { BrowseSkillsPage } from './pages/BrowseSkillsPage';
+import { PostSkillPage } from './pages/PostSkillPage';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAuth();
@@ -117,6 +119,22 @@ function AppContent() {
             element={
               <ProtectedRoute>
                 <ProfilePage />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/browse-skills" 
+            element={
+              <ProtectedRoute>
+                <BrowseSkillsPage />
+              </ProtectedRoute>
+            } 
+          />
+          <Route 
+            path="/post-skill" 
+            element={
+              <ProtectedRoute>
+                <PostSkillPage />
               </ProtectedRoute>
             } 
           />

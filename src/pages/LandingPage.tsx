@@ -95,9 +95,11 @@ export function LandingPage() {
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </Link>
-              <Button variant="outline" size="lg">
-                Watch Demo
-              </Button>
+              <a href="#features">
+                <Button variant="outline" size="lg">
+                  Learn More
+                </Button>
+              </a>
             </motion.div>
           </div>
         </div>
@@ -249,7 +251,7 @@ export function LandingPage() {
                 variant="secondary"
                 className="bg-white text-blue-600 hover:bg-gray-100"
               >
-                Get Started Today
+                Join Skill-Swaap Today
               </Button>
             </Link>
           </motion.div>
