@@ -139,7 +139,7 @@ export const dbHelpers = {
         skill_offers:skills!matches_skill_offer_id_fkey(*, users(name)),
         skill_requests:skills!matches_skill_request_id_fkey(*, users(name))
       `)
-      .or(`skill_offers.user_id.eq.${userId},skill_requests.user_id.eq.${userId}`)
+      .or(`skill_offers.user_id.eq.'${userId}',skill_requests.user_id.eq.'${userId}'`)
       .order('created_at', { ascending: false });
     return { data, error };
   },
