@@ -71,8 +71,13 @@ export const dbHelpers = {
       .from('users')
       .select('*')
       .eq('id', userId)
-      .single();
-    return { data, error };
+      .limit(1);
+    
+    if (data && data.length === 0) {
+      return { data: null, error: null };
+    }
+    
+    return { data: data ? data[0] : null, error };
   },
 
   updateProfile: async (userId: string, updates: any) => {
@@ -139,7 +144,7 @@ export const dbHelpers = {
         skill_offers:skills!matches_skill_offer_id_fkey(*, users(name)),
         skill_requests:skills!matches_skill_request_id_fkey(*, users(name))
       `)
-      .or(`skill_offers.user_id.eq.'${userId}',skill_requests.user_id.eq.'${userId}'`)
+      .filter('or', `(skill_offers.user_id.eq.${userId},skill_requests.user_id.eq.${userId})`)
       .order('created_at', { ascending: false });
     return { data, error };
   },

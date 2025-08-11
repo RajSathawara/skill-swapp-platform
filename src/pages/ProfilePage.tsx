@@ -56,7 +56,7 @@ export function ProfilePage() {
   const loadProfile = async () => {
     try {
       const { data, error } = await dbHelpers.getProfile(user!.id);
-      if (error && error.message.includes('No rows')) {
+      if (data === null) {
         // Profile doesn't exist, show setup form
         setIsFirstTime(true);
         setIsEditing(true);
@@ -67,6 +67,9 @@ export function ProfilePage() {
           skills_wanted: [],
           availability: 'flexible',
         });
+      } else if (error) {
+        console.error('Error loading profile:', error);
+        toast.error('Failed to load profile');
       } else if (data) {
         setProfile(data);
         setEditForm({
