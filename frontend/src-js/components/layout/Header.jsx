@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Menu, X, User, LogOut } from 'lucide-react';
-import { useAuth } from '../../contexts/AuthContext';
-import { Button } from '../ui/Button';
+import React, { useState, useEffect } from "react";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Menu, X, User, LogOut } from "lucide-react";
+import { useAuth } from "../../contexts/AuthContext";
+import { Button } from "../ui/Button";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -22,22 +22,24 @@ export function Header() {
       await signOut();
       setIsUserMenuOpen(false);
       setIsMenuOpen(false);
-      navigate('/');
+      navigate("/");
     } catch (error) {
-      console.error('Error signing out:', error);
+      console.error("Error signing out:", error);
     }
   };
 
-  const navigation = user ? [
-    { name: 'Dashboard', href: '/dashboard' },
-    { name: 'Browse Skills', href: '/browse-skills' },
-    { name: 'My Profile', href: '/profile' },
-    { name: 'Post Skill', href: '/post-skill' },
-  ] : [
-    { name: 'Features', href: '#features' },
-    { name: 'How It Works', href: '#how-it-works' },
-    { name: 'About', href: '#about' },
-  ];
+  const navigation = user
+    ? [
+        { name: "Dashboard", href: "/dashboard" },
+        { name: "Browse Skills", href: "/browse-skills" },
+        { name: "My Profile", href: "/profile" },
+        { name: "Post Skill", href: "/post-skill" },
+      ]
+    : [
+        { name: "Features", href: "#features" },
+        { name: "How It Works", href: "#how-it-works" },
+        { name: "About", href: "#about" },
+      ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-40 backdrop-blur-lg bg-white/10 border-b border-white/20">
@@ -125,7 +127,7 @@ export function Header() {
         {isMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
+            animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             className="md:hidden py-4 border-t border-white/20"
           >
@@ -151,7 +153,9 @@ export function Header() {
               ) : (
                 <div className="flex flex-col space-y-2 pt-4">
                   <Link to="/auth">
-                    <Button variant="ghost" className="w-full">Sign In</Button>
+                    <Button variant="ghost" className="w-full">
+                      Sign In
+                    </Button>
                   </Link>
                   <Link to="/auth">
                     <Button className="w-full">Get Started</Button>

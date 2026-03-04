@@ -1,21 +1,13 @@
-import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { X } from 'lucide-react';
+import React from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X } from "lucide-react";
 
-interface ModalProps {
-  isOpen: boolean;
-  onClose: () => void;
-  title?: string;
-  children: React.ReactNode;
-  size?: 'sm' | 'md' | 'lg' | 'xl';
-}
-
-export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalProps) {
+export function Modal({ isOpen, onClose, title, children, size = "md" }) {
   const sizes = {
-    sm: 'max-w-md',
-    md: 'max-w-lg',
-    lg: 'max-w-2xl',
-    xl: 'max-w-4xl',
+    sm: "max-w-md",
+    md: "max-w-lg",
+    lg: "max-w-2xl",
+    xl: "max-w-4xl",
   };
 
   return (
@@ -30,6 +22,7 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
               className="fixed inset-0 bg-black bg-opacity-50 backdrop-blur-sm"
               onClick={onClose}
             />
+
             <motion.div
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -38,7 +31,9 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
             >
               {title && (
                 <div className="flex items-center justify-between p-6 border-b border-gray-200">
-                  <h2 className="text-xl font-semibold text-gray-900">{title}</h2>
+                  <h2 className="text-xl font-semibold text-gray-900">
+                    {title}
+                  </h2>
                   <button
                     onClick={onClose}
                     className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
@@ -47,9 +42,7 @@ export function Modal({ isOpen, onClose, title, children, size = 'md' }: ModalPr
                   </button>
                 </div>
               )}
-              <div className="p-6">
-                {children}
-              </div>
+              <div className="p-6">{children}</div>
             </motion.div>
           </div>
         </div>

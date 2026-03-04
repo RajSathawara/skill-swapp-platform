@@ -1,28 +1,28 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Mail, Lock, Github, Eye, EyeOff } from 'lucide-react';
-import { FaGoogle } from 'react-icons/fa';
-import toast from 'react-hot-toast';
-import { useAuth } from '../contexts/AuthContext';
-import { Button } from '../components/ui/Button';
-import { Input } from '../components/ui/Input';
-import { Card } from '../components/ui/Card';
+import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { motion } from "framer-motion";
+import { Github, Eye, EyeOff } from "lucide-react";
+import { FaGoogle } from "react-icons/fa";
+import toast from "react-hot-toast";
+import { useAuth } from "../contexts/AuthContext";
+import { Button } from "../components/ui/Button";
+import { Input } from "../components/ui/Input";
+import { Card } from "../components/ui/Card";
 
 export function AuthPage() {
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
-    email: '',
-    password: '',
-    confirmPassword: '',
+    email: "",
+    password: "",
+    confirmPassword: "",
   });
   const [loading, setLoading] = useState(false);
 
   const { signIn, signUp, signInWithOAuth } = useAuth();
   const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
@@ -30,31 +30,31 @@ export function AuthPage() {
       if (isLogin) {
         const { error } = await signIn(formData.email, formData.password);
         if (error) throw error;
-        toast.success('Welcome back!');
-        navigate('/dashboard');
+        toast.success("Welcome back!");
+        navigate("/dashboard");
       } else {
         if (formData.password !== formData.confirmPassword) {
-          throw new Error('Passwords do not match');
+          throw new Error("Passwords do not match");
         }
         const { error } = await signUp(formData.email, formData.password);
         if (error) throw error;
-        toast.success('Account created! Please check your email.');
-        navigate('/dashboard');
+        toast.success("Account created! Please check your email.");
+        navigate("/dashboard");
       }
-    } catch (error: any) {
-      toast.error(error.message || 'An error occurred');
+    } catch (error) {
+      toast.error(error.message || "An error occurred");
     } finally {
       setLoading(false);
     }
   };
 
-  const handleOAuthSignIn = async (provider: 'google' | 'github') => {
+  const handleOAuthSignIn = async (provider) => {
     try {
       setLoading(true);
       const { error } = await signInWithOAuth(provider);
       if (error) throw error;
-    } catch (error: any) {
-      toast.error(error.message || 'An error occurred');
+    } catch (error) {
+      toast.error(error.message || "An error occurred");
       setLoading(false);
     }
   };
@@ -70,13 +70,12 @@ export function AuthPage() {
         <Card glass className="p-8">
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-gray-900 mb-2">
-              {isLogin ? 'Welcome Back' : 'Join Skill-Swaap'}
+              {isLogin ? "Welcome Back" : "Join Skill-Swaap"}
             </h1>
             <p className="text-gray-600">
-              {isLogin 
-                ? 'Sign in to continue your skill exchange journey' 
-                : 'Create your account and start exchanging skills'
-              }
+              {isLogin
+                ? "Sign in to continue your skill exchange journey"
+                : "Create your account and start exchanging skills"}
             </p>
           </div>
 
@@ -85,26 +84,35 @@ export function AuthPage() {
               type="email"
               placeholder="Email address"
               value={formData.email}
-              onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, email: e.target.value })
+              }
               required
               className="pl-10"
             />
 
             <div className="relative">
               <Input
-                type={showPassword ? 'text' : 'password'}
+                type={showPassword ? "text" : "password"}
                 placeholder="Password"
                 value={formData.password}
-                onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, password: e.target.value })
+                }
                 required
                 className="pl-10 pr-10"
               />
+
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
                 className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600"
               >
-                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+                {showPassword ? (
+                  <EyeOff className="w-5 h-5" />
+                ) : (
+                  <Eye className="w-5 h-5" />
+                )}
               </button>
             </div>
 
@@ -113,18 +121,16 @@ export function AuthPage() {
                 type="password"
                 placeholder="Confirm password"
                 value={formData.confirmPassword}
-                onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, confirmPassword: e.target.value })
+                }
                 required
                 className="pl-10"
               />
             )}
 
-            <Button
-              type="submit"
-              className="w-full"
-              disabled={loading}
-            >
-              {loading ? 'Loading...' : isLogin ? 'Sign In' : 'Create Account'}
+            <Button type="submit" className="w-full" disabled={loading}>
+              {loading ? "Loading..." : isLogin ? "Sign In" : "Create Account"}
             </Button>
           </form>
 
@@ -134,7 +140,9 @@ export function AuthPage() {
                 <div className="w-full border-t border-gray-300" />
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white text-gray-500">Or continue with</span>
+                <span className="px-2 bg-white text-gray-500">
+                  Or continue with
+                </span>
               </div>
             </div>
 
@@ -142,7 +150,7 @@ export function AuthPage() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => handleOAuthSignIn('google')}
+                onClick={() => handleOAuthSignIn("google")}
                 disabled={loading}
                 className="w-full flex items-center justify-center space-x-2"
               >
@@ -152,7 +160,7 @@ export function AuthPage() {
               <Button
                 type="button"
                 variant="outline"
-                onClick={() => handleOAuthSignIn('github')}
+                onClick={() => handleOAuthSignIn("github")}
                 disabled={loading}
                 className="w-full flex items-center justify-center space-x-2"
               >
@@ -168,10 +176,9 @@ export function AuthPage() {
               onClick={() => setIsLogin(!isLogin)}
               className="text-blue-600 hover:text-blue-500 font-medium"
             >
-              {isLogin 
-                ? "Don't have an account? Sign up" 
-                : 'Already have an account? Sign in'
-              }
+              {isLogin
+                ? "Don't have an account? Sign up"
+                : "Already have an account? Sign in"}
             </button>
           </div>
         </Card>

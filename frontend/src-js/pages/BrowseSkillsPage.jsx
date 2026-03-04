@@ -1,59 +1,49 @@
-import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Search, Filter, MapPin, Clock, Star, MessageCircle, ChevronDown } from 'lucide-react';
-import { useAuth } from '../contexts/AuthContext';
-import { dbHelpers } from '../lib/supabase';
-import { Button } from '../components/ui/Button';
-import { Card } from '../components/ui/Card';
-import { Input } from '../components/ui/Input';
-import { Modal } from '../components/ui/Modal';
-import toast from 'react-hot-toast';
-
-interface Skill {
-  id: string;
-  title: string;
-  description: string;
-  type: 'offer' | 'request';
-  category: string;
-  level: string;
-  availability: string;
-  user_id: string;
-  users: { 
-    name: string; 
-    profile_img?: string;
-    bio?: string;
-  };
-  created_at: string;
-}
+import React, { useState, useEffect } from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  Search,
+  Filter,
+  Clock,
+  Star,
+  MessageCircle,
+  ChevronDown,
+} from "lucide-react";
+import { useAuth } from "../contexts/AuthContext";
+import { dbHelpers } from "../lib/supabase";
+import { Button } from "../components/ui/Button";
+import { Card } from "../components/ui/Card";
+import { Input } from "../components/ui/Input";
+import { Modal } from "../components/ui/Modal";
+import toast from "react-hot-toast";
 
 const categories = [
-  'Web Development',
-  'Mobile Development',
-  'Design',
-  'Marketing',
-  'Data Science',
-  'Writing',
-  'Photography',
-  'Music',
-  'Languages',
-  'Business',
-  'Other'
+  "Web Development",
+  "Mobile Development",
+  "Design",
+  "Marketing",
+  "Data Science",
+  "Writing",
+  "Photography",
+  "Music",
+  "Languages",
+  "Business",
+  "Other",
 ];
 
-const levels = ['Beginner', 'Intermediate', 'Advanced', 'Expert'];
+const levels = ["Beginner", "Intermediate", "Advanced", "Expert"];
 
 export function BrowseSkillsPage() {
   const { user } = useAuth();
-  const [skills, setSkills] = useState<Skill[]>([]);
-  const [filteredSkills, setFilteredSkills] = useState<Skill[]>([]);
+  const [skills, setSkills] = useState([]);
+  const [filteredSkills, setFilteredSkills] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('');
-  const [selectedLevel, setSelectedLevel] = useState('');
-  const [selectedType, setSelectedType] = useState<'all' | 'offer' | 'request'>('all');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedLevel, setSelectedLevel] = useState("");
+  const [selectedType, setSelectedType] = useState("all");
   const [showFilters, setShowFilters] = useState(false);
-  const [selectedSkill, setSelectedSkill] = useState<Skill | null>(null);
+  const [selectedSkill, setSelectedSkill] = useState(null);
   const [showContactModal, setShowContactModal] = useState(false);
 
   useEffect(() => {
@@ -69,13 +59,13 @@ export function BrowseSkillsPage() {
       setLoading(true);
       const { data, error } = await dbHelpers.getSkills();
       if (error) throw error;
-      
       // Filter out current user's skills
-      const otherUsersSkills = data?.filter(skill => skill.user_id !== user?.id) || [];
+      const otherUsersSkills =
+        data?.filter((skill) => skill.user_id !== user?.id) || [];
       setSkills(otherUsersSkills);
     } catch (error) {
-      console.error('Error loading skills:', error);
-      toast.error('Failed to load skills');
+      console.error("Error loading skills:", error);
+      toast.error("Failed to load skills");
     } finally {
       setLoading(false);
     }
@@ -86,77 +76,84 @@ export function BrowseSkillsPage() {
 
     // Search filter
     if (searchTerm) {
-      filtered = filtered.filter(skill =>
-        skill.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        skill.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        skill.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        skill.users.name.toLowerCase().includes(searchTerm.toLowerCase())
+      filtered = filtered.filter(
+        (skill) =>
+          skill.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          skill.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          skill.category.toLowerCase().includes(searchTerm.toLowerCase()) ||
+          skill.users.name.toLowerCase().includes(searchTerm.toLowerCase()),
       );
     }
 
     // Category filter
     if (selectedCategory) {
-      filtered = filtered.filter(skill => skill.category === selectedCategory);
+      filtered = filtered.filter(
+        (skill) => skill.category === selectedCategory,
+      );
     }
 
     // Level filter
     if (selectedLevel) {
-      filtered = filtered.filter(skill => skill.level === selectedLevel);
+      filtered = filtered.filter((skill) => skill.level === selectedLevel);
     }
 
     // Type filter
-    if (selectedType !== 'all') {
-      filtered = filtered.filter(skill => skill.type === selectedType);
+    if (selectedType !== "all") {
+      filtered = filtered.filter((skill) => skill.type === selectedType);
     }
 
     setFilteredSkills(filtered);
   };
 
-  const handleConnect = async (skill: Skill) => {
+  const handleConnect = async (skill) => {
     if (!user) {
-      toast.error('Please sign in to connect with other users');
+      toast.error("Please sign in to connect with other users");
       return;
     }
 
     try {
       // Find a matching skill from current user
       const { data: userSkills } = await dbHelpers.getUserSkills(user.id);
-      const matchingSkill = userSkills?.find(userSkill => 
-        userSkill.type !== skill.type && 
-        (userSkill.category === skill.category || 
-         userSkill.title.toLowerCase().includes(skill.title.toLowerCase()) ||
-         skill.title.toLowerCase().includes(userSkill.title.toLowerCase()))
+      const matchingSkill = userSkills?.find(
+        (userSkill) =>
+          userSkill.type !== skill.type &&
+          (userSkill.category === skill.category ||
+            userSkill.title.toLowerCase().includes(skill.title.toLowerCase()) ||
+            skill.title.toLowerCase().includes(userSkill.title.toLowerCase())),
       );
 
       if (!matchingSkill) {
-        toast.error('You need a complementary skill to connect. Post a skill first!');
+        toast.error(
+          "You need a complementary skill to connect. Post a skill first!",
+        );
         return;
       }
 
       // Create match
       const matchData = {
-        skill_offer_id: skill.type === 'offer' ? skill.id : matchingSkill.id,
-        skill_request_id: skill.type === 'request' ? skill.id : matchingSkill.id,
-        status: 'pending'
+        skill_offer_id: skill.type === "offer" ? skill.id : matchingSkill.id,
+        skill_request_id:
+          skill.type === "request" ? skill.id : matchingSkill.id,
+        status: "pending",
       };
 
       const { error } = await dbHelpers.createMatch(matchData);
       if (error) throw error;
 
-      toast.success('Connection request sent!');
+      toast.success("Connection request sent!");
       setSelectedSkill(skill);
       setShowContactModal(true);
-    } catch (error: any) {
-      console.error('Error creating match:', error);
-      toast.error(error.message || 'Failed to connect');
+    } catch (error) {
+      console.error("Error creating match:", error);
+      toast.error(error.message || "Failed to connect");
     }
   };
 
   const clearFilters = () => {
-    setSearchTerm('');
-    setSelectedCategory('');
-    setSelectedLevel('');
-    setSelectedType('all');
+    setSearchTerm("");
+    setSelectedCategory("");
+    setSelectedLevel("");
+    setSelectedType("all");
   };
 
   if (loading) {
@@ -176,7 +173,8 @@ export function BrowseSkillsPage() {
             Browse Skills
           </h1>
           <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Discover amazing skills from our community and find your perfect learning partner.
+            Discover amazing skills from our community and find your perfect
+            learning partner.
           </p>
         </div>
 
@@ -203,7 +201,9 @@ export function BrowseSkillsPage() {
             >
               <Filter className="w-4 h-4" />
               <span>Filters</span>
-              <ChevronDown className={`w-4 h-4 transition-transform ${showFilters ? 'rotate-180' : ''}`} />
+              <ChevronDown
+                className={`w-4 h-4 transition-transform ${showFilters ? "rotate-180" : ""}`}
+              />
             </Button>
           </div>
 
@@ -211,16 +211,18 @@ export function BrowseSkillsPage() {
           {showFilters && (
             <motion.div
               initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
+              animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               className="mt-6 pt-6 border-t border-gray-200"
             >
               <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Type</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Type
+                  </label>
                   <select
                     value={selectedType}
-                    onChange={(e) => setSelectedType(e.target.value as any)}
+                    onChange={(e) => setSelectedType(e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     <option value="all">All Types</option>
@@ -230,35 +232,47 @@ export function BrowseSkillsPage() {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Category</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Category
+                  </label>
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     <option value="">All Categories</option>
-                    {categories.map(category => (
-                      <option key={category} value={category}>{category}</option>
+                    {categories.map((category) => (
+                      <option key={category} value={category}>
+                        {category}
+                      </option>
                     ))}
                   </select>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Level</label>
+                  <label className="block text-sm font-medium text-gray-700 mb-2">
+                    Level
+                  </label>
                   <select
                     value={selectedLevel}
                     onChange={(e) => setSelectedLevel(e.target.value)}
                     className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                   >
                     <option value="">All Levels</option>
-                    {levels.map(level => (
-                      <option key={level} value={level}>{level}</option>
+                    {levels.map((level) => (
+                      <option key={level} value={level}>
+                        {level}
+                      </option>
                     ))}
                   </select>
                 </div>
 
                 <div className="flex items-end">
-                  <Button variant="outline" onClick={clearFilters} className="w-full">
+                  <Button
+                    variant="outline"
+                    onClick={clearFilters}
+                    className="w-full"
+                  >
                     Clear Filters
                   </Button>
                 </div>
@@ -270,7 +284,8 @@ export function BrowseSkillsPage() {
         {/* Results Count */}
         <div className="flex items-center justify-between mb-6">
           <p className="text-gray-600">
-            {filteredSkills.length} skill{filteredSkills.length !== 1 ? 's' : ''} found
+            {filteredSkills.length} skill
+            {filteredSkills.length !== 1 ? "s" : ""} found
           </p>
           <Link to="/post-skill">
             <Button className="flex items-center space-x-2">
@@ -291,19 +306,27 @@ export function BrowseSkillsPage() {
               <Card hover className="p-6 h-full flex flex-col">
                 {/* Header */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                    skill.type === 'offer' 
-                      ? 'bg-blue-100 text-blue-800'
-                      : 'bg-green-100 text-green-800'
-                  }`}>
-                    {skill.type === 'offer' ? 'Offering' : 'Seeking'}
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-medium ${
+                      skill.type === "offer"
+                        ? "bg-blue-100 text-blue-800"
+                        : "bg-green-100 text-green-800"
+                    }`}
+                  >
+                    {skill.type === "offer" ? "Offering" : "Seeking"}
                   </span>
-                  <span className="text-xs text-gray-500">{skill.category}</span>
+                  <span className="text-xs text-gray-500">
+                    {skill.category}
+                  </span>
                 </div>
 
                 {/* Content */}
-                <h3 className="font-semibold text-gray-900 mb-2">{skill.title}</h3>
-                <p className="text-sm text-gray-600 mb-4 flex-1 line-clamp-3">{skill.description}</p>
+                <h3 className="font-semibold text-gray-900 mb-2">
+                  {skill.title}
+                </h3>
+                <p className="text-sm text-gray-600 mb-4 flex-1 line-clamp-3">
+                  {skill.description}
+                </p>
 
                 {/* Meta Info */}
                 <div className="space-y-2 mb-4">
@@ -324,7 +347,9 @@ export function BrowseSkillsPage() {
                       {skill.users.name[0]}
                     </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-900">{skill.users.name}</p>
+                      <p className="text-sm font-medium text-gray-900">
+                        {skill.users.name}
+                      </p>
                       <p className="text-xs text-gray-500">
                         {new Date(skill.created_at).toLocaleDateString()}
                       </p>
@@ -333,7 +358,7 @@ export function BrowseSkillsPage() {
                 </div>
 
                 {/* Actions */}
-                <Button 
+                <Button
                   onClick={() => handleConnect(skill)}
                   className="w-full flex items-center justify-center space-x-2"
                 >
@@ -351,9 +376,12 @@ export function BrowseSkillsPage() {
             <div className="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
               <Search className="w-12 h-12 text-gray-400" />
             </div>
-            <h3 className="text-lg font-medium text-gray-900 mb-2">No skills found</h3>
+            <h3 className="text-lg font-medium text-gray-900 mb-2">
+              No skills found
+            </h3>
             <p className="text-gray-600 mb-6">
-              Try adjusting your search criteria or post your own skill to get started.
+              Try adjusting your search criteria or post your own skill to get
+              started.
             </p>
             <Link to="/post-skill">
               <Button>Post Your First Skill</Button>
@@ -375,21 +403,19 @@ export function BrowseSkillsPage() {
               Great! Your request has been sent.
             </h3>
             <p className="text-gray-600 mb-6">
-              {selectedSkill?.users.name} will be notified about your connection request. 
-              You'll receive a notification when they respond.
+              {selectedSkill?.users.name} will be notified about your connection
+              request. You'll receive a notification when they respond.
             </p>
             <div className="flex space-x-3">
-              <Button 
-                variant="outline" 
+              <Button
+                variant="outline"
                 onClick={() => setShowContactModal(false)}
                 className="flex-1"
               >
                 Continue Browsing
               </Button>
               <Link to="/dashboard" className="flex-1">
-                <Button className="w-full">
-                  View Dashboard
-                </Button>
+                <Button className="w-full">View Dashboard</Button>
               </Link>
             </div>
           </div>

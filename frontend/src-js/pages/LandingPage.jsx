@@ -1,61 +1,75 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, Users, MessageSquare, Star, Zap, Shield, Globe } from 'lucide-react';
-import { Button } from '../components/ui/Button';
-import { Card } from '../components/ui/Card';
+import React from "react";
+import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  Users,
+  MessageSquare,
+  Star,
+  Zap,
+  Shield,
+  Globe,
+} from "lucide-react";
+import { Button } from "../components/ui/Button";
+import { Card } from "../components/ui/Card";
 
 export function LandingPage() {
   const features = [
     {
       icon: Users,
-      title: 'Smart Matching',
-      description: 'Our AI-powered system connects you with the perfect skill exchange partners based on your needs and expertise.',
+      title: "Smart Matching",
+      description:
+        "Our AI-powered system connects you with the perfect skill exchange partners based on your needs and expertise.",
     },
     {
       icon: MessageSquare,
-      title: 'Real-time Chat',
-      description: 'Communicate seamlessly with built-in chat, task management, and collaboration tools.',
+      title: "Real-time Chat",
+      description:
+        "Communicate seamlessly with built-in chat, task management, and collaboration tools.",
     },
     {
       icon: Star,
-      title: 'Trust & Reviews',
-      description: 'Build your reputation with our comprehensive review system and verified skill badges.',
+      title: "Trust & Reviews",
+      description:
+        "Build your reputation with our comprehensive review system and verified skill badges.",
     },
     {
       icon: Zap,
-      title: 'Quick Setup',
-      description: 'Get started in minutes. Create your profile, list your skills, and start connecting today.',
+      title: "Quick Setup",
+      description:
+        "Get started in minutes. Create your profile, list your skills, and start connecting today.",
     },
     {
       icon: Shield,
-      title: 'Secure Platform',
-      description: 'Your data is protected with enterprise-grade security and privacy controls.',
+      title: "Secure Platform",
+      description:
+        "Your data is protected with enterprise-grade security and privacy controls.",
     },
     {
       icon: Globe,
-      title: 'Global Community',
-      description: 'Connect with skilled professionals from around the world in various time zones.',
+      title: "Global Community",
+      description:
+        "Connect with skilled professionals from around the world in various time zones.",
     },
   ];
 
   const skillKeywords = [
-    'Web Development',
-    'Design',
-    'Marketing',
-    'Coding',
-    'Music',
-    'Photography',
-    'Languages',
-    'Writing',
-    'Data Science',
-    'Mobile Development',
-    'UI/UX Design',
-    'Digital Marketing',
-    'Content Creation',
-    'Video Editing',
-    'Graphic Design',
-    'Business Strategy',
+    "Web Development",
+    "Design",
+    "Marketing",
+    "Coding",
+    "Music",
+    "Photography",
+    "Languages",
+    "Writing",
+    "Data Science",
+    "Mobile Development",
+    "UI/UX Design",
+    "Digital Marketing",
+    "Content Creation",
+    "Video Editing",
+    "Graphic Design",
+    "Business Strategy",
   ];
 
   return (
@@ -70,7 +84,7 @@ export function LandingPage() {
               transition={{ duration: 0.6 }}
               className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6"
             >
-              Swap Skills,{' '}
+              Swap Skills,{" "}
               <span className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 Grow Together
               </span>
@@ -81,7 +95,8 @@ export function LandingPage() {
               transition={{ duration: 0.6, delay: 0.1 }}
               className="text-xl md:text-2xl text-gray-600 mb-8 max-w-3xl mx-auto"
             >
-              Connect with like-minded professionals and exchange skills to accelerate your personal and professional growth.
+              Connect with like-minded professionals and exchange skills to
+              accelerate your personal and professional growth.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -110,7 +125,7 @@ export function LandingPage() {
         <div className="relative">
           <motion.div
             animate={{ x: [-1000, 1000] }}
-            transition={{ duration: 30, repeat: Infinity, ease: 'linear' }}
+            transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
             className="flex space-x-8 whitespace-nowrap"
           >
             {[...skillKeywords, ...skillKeywords].map((keyword, index) => (
@@ -130,11 +145,12 @@ export function LandingPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
-              Everything You Need to{' '}
+              Everything You Need to{" "}
               <span className="text-blue-600">Succeed</span>
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Our platform provides all the tools you need to find, connect, and collaborate with skill exchange partners.
+              Our platform provides all the tools you need to find, connect, and
+              collaborate with skill exchange partners.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -154,9 +170,7 @@ export function LandingPage() {
                     <h3 className="text-xl font-semibold text-gray-900 mb-2">
                       {feature.title}
                     </h3>
-                    <p className="text-gray-600">
-                      {feature.description}
-                    </p>
+                    <p className="text-gray-600">{feature.description}</p>
                   </Card>
                 </motion.div>
               );
@@ -173,30 +187,35 @@ export function LandingPage() {
               How Skill-Swaap Works
             </h2>
             <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-              Get started in four simple steps and begin your skill exchange journey today.
+              Get started in four simple steps and begin your skill exchange
+              journey today.
             </p>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {[
               {
-                step: '1',
-                title: 'Create Profile',
-                description: 'Set up your profile with skills you offer and want to learn.',
+                step: "1",
+                title: "Create Profile",
+                description:
+                  "Set up your profile with skills you offer and want to learn.",
               },
               {
-                step: '2',
-                title: 'Find Matches',
-                description: 'Browse skills or let our AI recommend perfect matches for you.',
+                step: "2",
+                title: "Find Matches",
+                description:
+                  "Browse skills or let our AI recommend perfect matches for you.",
               },
               {
-                step: '3',
-                title: 'Connect & Plan',
-                description: 'Chat with potential partners and plan your skill exchange sessions.',
+                step: "3",
+                title: "Connect & Plan",
+                description:
+                  "Chat with potential partners and plan your skill exchange sessions.",
               },
               {
-                step: '4',
-                title: 'Learn & Grow',
-                description: 'Use our task board and tools to collaborate and track progress.',
+                step: "4",
+                title: "Learn & Grow",
+                description:
+                  "Use our task board and tools to collaborate and track progress.",
               },
             ].map((step, index) => (
               <motion.div
@@ -212,9 +231,7 @@ export function LandingPage() {
                 <h3 className="text-xl font-semibold text-gray-900 mb-2">
                   {step.title}
                 </h3>
-                <p className="text-gray-600">
-                  {step.description}
-                </p>
+                <p className="text-gray-600">{step.description}</p>
               </motion.div>
             ))}
           </div>
@@ -238,7 +255,8 @@ export function LandingPage() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="text-xl text-blue-100 mb-8"
           >
-            Join thousands of professionals already growing their skills through meaningful exchanges.
+            Join thousands of professionals already growing their skills through
+            meaningful exchanges.
           </motion.p>
           <motion.div
             initial={{ opacity: 0, y: 20 }}

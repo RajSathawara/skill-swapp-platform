@@ -1,31 +1,49 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Phone, MapPin } from 'lucide-react';
-
 export function Footer() {
   const footerLinks = {
-    Product: [
-      { name: 'Features', href: '#features' },
-      { name: 'How It Works', href: '#how-it-works' },
-      { name: 'Pricing', href: '#pricing' },
-      { name: 'FAQ', href: '#faq' },
-    ],
-    Company: [
-      { name: 'About Us', href: '#about' },
-      { name: 'Careers', href: '#careers' },
-      { name: 'Blog', href: '#blog' },
-      { name: 'Press', href: '#press' },
-    ],
-    Support: [
-      { name: 'Help Center', href: '#help' },
-      { name: 'Contact Us', href: '#contact' },
-      { name: 'Privacy Policy', href: '#privacy' },
-      { name: 'Terms of Service', href: '#terms' },
-    ],
+    Product: [{
+      name: 'Features',
+      href: '#features'
+    }, {
+      name: 'How It Works',
+      href: '#how-it-works'
+    }, {
+      name: 'Pricing',
+      href: '#pricing'
+    }, {
+      name: 'FAQ',
+      href: '#faq'
+    }],
+    Company: [{
+      name: 'About Us',
+      href: '#about'
+    }, {
+      name: 'Careers',
+      href: '#careers'
+    }, {
+      name: 'Blog',
+      href: '#blog'
+    }, {
+      name: 'Press',
+      href: '#press'
+    }],
+    Support: [{
+      name: 'Help Center',
+      href: '#help'
+    }, {
+      name: 'Contact Us',
+      href: '#contact'
+    }, {
+      name: 'Privacy Policy',
+      href: '#privacy'
+    }, {
+      name: 'Terms of Service',
+      href: '#terms'
+    }]
   };
-
-  return (
-    <footer className="backdrop-blur-lg bg-white/10 border-t border-white/20 mt-20">
+  return <footer className="backdrop-blur-lg bg-white/10 border-t border-white/20 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8">
           {/* Brand Section */}
@@ -58,23 +76,16 @@ export function Footer() {
           </div>
 
           {/* Footer Links */}
-          {Object.entries(footerLinks).map(([category, links]) => (
-            <div key={category}>
+          {Object.entries(footerLinks).map(([category, links]) => <div key={category}>
               <h3 className="font-semibold text-gray-900 mb-4">{category}</h3>
               <ul className="space-y-3">
-                {links.map((link) => (
-                  <li key={link.name}>
-                    <a
-                      href={link.href}
-                      className="text-gray-600 hover:text-blue-600 transition-colors duration-200"
-                    >
+                {links.map(link => <li key={link.name}>
+                    <a href={link.href} className="text-gray-600 hover:text-blue-600 transition-colors duration-200">
                       {link.name}
                     </a>
-                  </li>
-                ))}
+                  </li>)}
               </ul>
-            </div>
-          ))}
+            </div>)}
         </div>
 
         {/* Bottom Bar */}
@@ -97,6 +108,5 @@ export function Footer() {
           </div>
         </div>
       </div>
-    </footer>
-  );
+    </footer>;
 }
