@@ -1,7 +1,6 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import { User } from '@supabase/supabase-js';
-import { supabase, authHelpers } from '../lib/supabase';
 import toast from 'react-hot-toast';
+import { User, authHelpers } from '../lib/supabase';
 
 interface AuthContextType {
   user: User | null;
@@ -30,17 +29,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     // Get initial session
     const getInitialSession = async () => {
       try {
-        const { data: { session }, error } = await supabase.auth.getSession();
-        if (error) {
-          console.warn('Session error:', error.message);
-          // Clear any stale auth data
-          await supabase.auth.signOut();
-        }
-        setUser(session?.user ?? null);
+        const { user } = await authHelpers.getCurrentUser();
+        setUser(user);
       } catch (error) {
         console.error('Error getting initial session:', error);
-        // Clear any corrupted auth state
-        await supabase.auth.signOut();
         setUser(null);
       } finally {
         setLoading(false);
@@ -48,59 +40,39 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     };
 
     getInitialSession();
-
-    // Listen for auth changes
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      async (event, session) => {
-        console.log('Auth state change:', event, session?.user?.email);
-        
-        if (event === 'TOKEN_REFRESHED') {
-          console.log('Token refreshed successfully');
-        }
-        
-        if (event === 'SIGNED_OUT') {
-          console.log('User signed out');
-        }
-        
-        // Handle auth errors
-        if (event === 'SIGNED_OUT' && session === null) {
-          // Clear any stale data
-          localStorage.removeItem('supabase.auth.token');
-        }
-        
-        setUser(session?.user ?? null);
-        setLoading(false);
-      }
-    );
-
-    return () => subscription.unsubscribe();
   }, []);
 
   const signUp = async (email: string, password: string) => {
-    return authHelpers.signUp(email, password);
+    const result = await authHelpers.signUp(email, password);
+    if (result.data?.user) {
+      setUser(result.data.user);
+    }
+    return result;
   };
 
   const signIn = async (email: string, password: string) => {
-    return authHelpers.signIn(email, password);
+    const result = await authHelpers.signIn(email, password);
+    if (result.data?.user) {
+      setUser(result.data.user);
+    }
+    return result;
   };
 
   const signInWithOAuth = async (provider: 'google' | 'github') => {
-    return authHelpers.signInWithOAuth(provider);
+    const result = await authHelpers.signInWithOAuth(provider);
+    if (result.data?.user) {
+      setUser(result.data.user);
+    }
+    return result;
   };
 
   const signOut = async () => {
     try {
-      const { error } = await authHelpers.signOut();
-      if (error) throw error;
-      
-      // Clear any remaining auth data
-      localStorage.removeItem('supabase.auth.token');
+      await authHelpers.signOut();
       setUser(null);
     } catch (error) {
       console.error('Error signing out:', error);
-      // Force clear auth state even if signOut fails
       setUser(null);
-      localStorage.removeItem('supabase.auth.token');
     }
   };
 

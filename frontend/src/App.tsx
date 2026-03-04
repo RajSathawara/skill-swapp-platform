@@ -53,10 +53,10 @@ function ErrorBoundary({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     const handleError = (error: ErrorEvent) => {
-      if (error.message.includes('refresh_token_not_found') || 
-          error.message.includes('Invalid Refresh Token')) {
+      if (error.message.includes('refresh_token_not_found') ||
+        error.message.includes('Invalid Refresh Token')) {
         console.warn('Auth token error detected, clearing auth state');
-        localStorage.removeItem('supabase.auth.token');
+        localStorage.removeItem('mock_session');
         window.location.reload();
       }
     };
@@ -70,7 +70,7 @@ function ErrorBoundary({ children }: { children: React.ReactNode }) {
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 mb-4">Something went wrong</h2>
-          <button 
+          <button
             onClick={() => window.location.reload()}
             className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
           >
@@ -90,60 +90,60 @@ function AppContent() {
       <Header />
       <main>
         <Routes>
-          <Route 
-            path="/" 
+          <Route
+            path="/"
             element={
               <PublicRoute>
                 <LandingPage />
               </PublicRoute>
-            } 
+            }
           />
-          <Route 
-            path="/auth" 
+          <Route
+            path="/auth"
             element={
               <PublicRoute>
                 <AuthPage />
               </PublicRoute>
-            } 
+            }
           />
-          <Route 
-            path="/dashboard" 
+          <Route
+            path="/dashboard"
             element={
               <ProtectedRoute>
                 <Dashboard />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/profile" 
+          <Route
+            path="/profile"
             element={
               <ProtectedRoute>
                 <ProfilePage />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/browse-skills" 
+          <Route
+            path="/browse-skills"
             element={
               <ProtectedRoute>
                 <BrowseSkillsPage />
               </ProtectedRoute>
-            } 
+            }
           />
-          <Route 
-            path="/post-skill" 
+          <Route
+            path="/post-skill"
             element={
               <ProtectedRoute>
                 <PostSkillPage />
               </ProtectedRoute>
-            } 
+            }
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
       <Footer />
       <AIChat />
-      <Toaster 
+      <Toaster
         position="top-right"
         toastOptions={{
           duration: 4000,
