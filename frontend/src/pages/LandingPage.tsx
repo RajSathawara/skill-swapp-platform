@@ -71,7 +71,7 @@ export function LandingPage() {
               className="text-4xl md:text-6xl lg:text-7xl font-bold text-gray-900 mb-6"
             >
               Swap Skills,{' '}
-              <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+              <span className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
                 Grow Together
               </span>
             </motion.h1>
